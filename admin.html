@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeeT — Admin panel</title><link rel="icon" href="app/icon.png"><script>window.MEET_DEF={blue:'#0a7cff',hT1:'Odamlar bilan ',hT2:'yaqin bo‘ling',hP:'MeeT — suhbat, video qo‘ng‘iroq va uchrashuvlarni bitta tez, xavfsiz va chiroyli ilovada jamlaydi.',b1:'Ilovani yuklash',b2:'Brauzerda ochish',appUrl:'app/index.html',
+fT:'Nima uchun MeeT?',fS:'Sizga kerak bo‘lgan hamma narsa bir joyda',
+feats:[{e:'💬',t:'Chat va fayllar',p:'Shaxsiy chatlar, rasm va fayl yuborish, xabarlar real vaqtda yetib boradi.'},
+{e:'📞',t:'Audio va video qo‘ng‘iroq',p:'Do‘stlaringizga to‘g‘ridan-to‘g‘ri qo‘ng‘iroq qiling, qo‘ng‘iroqlar tarixi saqlanadi.'},
+{e:'👥',t:'Guruh va kanallar',p:'Guruh yoki kanal oching, a’zolarni qo‘shing, adminlar saylang va huquqlarini belgilang.'},
+{e:'🔴',t:'Jonli chat va efir',p:'Guruhda 6 tagacha odam bilan jonli suhbat, kanalda 8 tagacha tomoshabinga jonli efir.'},
+{e:'🪪',t:'Username bilan kirish',p:'Telefon raqam shart emas. Username va parol bilan hisob oching, @username orqali do‘stlarni toping.'},
+{e:'🌗',t:'Mavzu va tillar',p:'Yorug‘ va qorong‘i mavzu, bir necha til, iPhone uslubidagi toza interfeys.'}],
+sT:'Ilova ichidan',sS:'Ilova ekranlari',shots:[{t:'Chatlar',p:'Barcha suhbatlar bir ro‘yxatda',img:''},{t:'Video',p:'Guruh uchrashuvlari',img:''},{t:'Kontaktlar',p:'Do‘stlarni tez toping',img:''},{t:'Sozlamalar',p:'Mavzu va maxfiylik',img:''}],
+stats:[{n:'3',l:'Platforma'},{n:'6',l:'Jonli chatda'},{n:'8',l:'Efir tomoshabini'}],
+iT1:'MeeT’ni ',iT2:'yuklab oling',iD:'Kompyuteringizga MeeT’ni o‘rnating.',iM:'Telefoningizga ilovani o‘rnating.',
+req:['Windows 10/11','Android 8+','Bepul','Xavfsiz o‘rnatish'],dlBase:'',exe:'MeeT.exe',apk:'MeeT.apk',
+foot:'© 2026 MeeT. Barcha huquqlar himoyalangan.'};
+window.meetMerge=function(s){var d=JSON.parse(JSON.stringify(window.MEET_DEF));if(s&&typeof s==='object')for(var k in s)if(k in d&&s[k]!=null&&Array.isArray(s[k])===Array.isArray(d[k]))d[k]=s[k];return d};
+window.meetLoad=function(){var d=JSON.parse(JSON.stringify(window.MEET_DEF));try{var s=JSON.parse(localStorage.getItem('meet_content')||'null');if(s&&typeof s==='object')for(var k in s)if(k in d&&s[k]!=null&&Array.isArray(s[k])===Array.isArray(d[k]))d[k]=s[k]}catch(e){}return d};
+</script>
+<style>
+:root{--bg:#05070d;--card:#0d121c;--line:#1b2434;--txt:#f4f7ff;--mut:#8a97b0;--blue:#0a7cff;--sw:250px}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:11px;padding:10px 16px;font:600 14px sans-serif;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:transparent;border:1px solid var(--line);color:var(--txt)}.btn.r{background:#c0303f}.btn.s{padding:6px 11px;font-size:13px}
+aside{position:fixed;inset:0 auto 0 0;width:var(--sw);background:#080c14;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px;z-index:30;overflow:auto;transition:transform .25s}
+.lg{font-weight:800;font-size:21px;padding:4px 12px 16px;display:flex;align-items:center;gap:10px}.lg img{width:30px;height:30px;border-radius:8px}.lg i{color:var(--blue);font-style:normal}
+.nv{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:var(--mut);font:600 15px sans-serif;font-family:inherit;padding:12px;border-radius:12px;cursor:pointer;text-align:left}
+.nv span{font-size:19px;width:24px;text-align:center}.nv:hover{background:#101826;color:var(--txt)}.nv.on{background:var(--blue);color:#fff}
+.grp{font-size:11px;color:#56627a;text-transform:uppercase;letter-spacing:1px;padding:14px 12px 4px}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:25}
+.ct{margin-left:var(--sw)}
+header{position:sticky;top:0;z-index:20;background:rgba(5,7,13,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:10px;align-items:center}
+header h1{font-size:19px;margin-right:auto}#mn{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:24px 18px 90px}
+.desc{color:var(--mut);font-size:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+h2{font-size:16px;margin-bottom:4px}label{display:block;font-size:13px;color:var(--mut);margin:14px 0 5px}
+input,textarea{width:100%;background:#05070d;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px;font:15px sans-serif;font-family:inherit;outline:0}
+input:focus,textarea:focus{border-color:var(--blue)}textarea{min-height:80px;resize:vertical}input[type=color]{height:46px;padding:3px}
+.it{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:#080c14}
+.it .bar{display:flex;gap:6px;align-items:center;margin-bottom:2px}.it .bar b{margin-right:auto;font-size:13px;color:var(--mut)}
+.g2{display:grid;grid-template-columns:80px 1fr;gap:10px}
+.thumb{width:76px;height:130px;border-radius:12px;background:#111 center/cover;border:1px solid var(--line);margin-top:8px}
+.login{max-width:360px;margin:18vh auto;padding:0 16px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,100px);background:var(--blue);padding:12px 22px;border-radius:12px;font-weight:600;transition:.35s;z-index:50}.toast.on{transform:translate(-50%,0)}
+.note{color:var(--mut);font-size:13px;margin-top:10px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.kp div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.kp b{display:block;font-size:28px;color:var(--blue)}.kp small{color:var(--mut);font-size:13px}.kp .ok b{color:#2bd47d}.kp .ok b::before{content:"● ";font-size:16px;vertical-align:middle}
+.ch{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:14px}.ch div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mut)}.ch i{display:block;width:100%;background:var(--blue);border-radius:6px 6px 0 0;min-height:3px;margin:4px 0}
+@media(max-width:860px){aside{transform:translateX(-100%)}aside.on{transform:none}.ov.on{display:block}.ct{margin-left:0}#mn{display:block}header{padding:10px 14px}header .vw{display:none}}
+</style></head><body>
+<div id="eb" style="display:none;background:#c0303f;color:#fff;padding:10px 14px;font:14px system-ui"></div><script>window.onerror=function(m){var e=document.getElementById("eb");e.style.display="block";e.textContent="Xato: "+m}</script>
+<div class="login" id="lg"><div class="card"><h2>MeeT admin</h2><label>MeeT username</label><input id="un" placeholder="username" autocapitalize="off" autocomplete="username"><label>Parol</label><input id="pw" autocomplete="current-password" type="password" placeholder="Parol"><div class="note" id="hn"></div><button class="btn" style="width:100%;margin-top:16px" id="lb">Kirish</button></div></div>
+<div id="ad" style="display:none">
+<aside id="sb"><div class="lg"><img src="app/icon.png" alt="" onerror="this.style.display='none'"><span>Mee<i>T</i></span></div><div id="nv"></div><div style="flex:1"></div><a class="btn o" style="text-align:center;margin-top:12px" href="index.html" target="_blank">Saytni ko‘rish ↗</a></aside>
+<div class="ov" id="ov"></div>
+<div class="ct"><header><button id="mn">☰</button><h1 id="ht"></h1><a class="btn o s vw" href="index.html" target="_blank">Saytni ko‘rish</a><button class="btn s" id="sv">Saqlash</button></header><main id="fm"></main></div>
+<input type="file" id="fi" accept=".json" hidden></div><div class="toast" id="to"></div>
+<script>
+window.SB_URL='https://zwkqnvwudykoqrzdhkfn.supabase.co';window.SB_KEY='sb_publishable_SqGR6dsrpj_TNCWIRkj5XA_YGKyzclm';var stT=null;
+var $=function(i){return document.getElementById(i)},C=meetLoad(),D=MEET_DEF,cur='live',dirty=false;
+var BL={feats:{e:'⭐',t:'Yangi',p:'Tavsif'},shots:{t:'Yangi',p:'Tavsif',img:''},stats:{n:'0',l:'Nom'},req:'Yangi'};
+var tT;function toast(m){var t=$('to');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on')},2200)}
+$('hn').textContent='MeeT ilovasidagi hisobingiz bilan kiring. Faqat admin qilib belgilangan hisoblar kira oladi.';
+var SS=null;try{SS=JSON.parse(sessionStorage.getItem('meet_sb')||'null')}catch(e){}
+function setS(x){SS=x;if(x)sessionStorage.setItem('meet_sb',JSON.stringify(x));else sessionStorage.removeItem('meet_sb')}
+function auth(q,b){return fetch(SB_URL+'/auth/v1/token?grant_type='+q,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw q==='password'?'Parol noto‘g‘ri':'Sessiya tugadi, qayta kiring';setS(j)})})}
+function api(p,o){o=o||{};var h={apikey:SB_KEY,'Content-Type':'application/json'};if(SS)h.Authorization='Bearer '+SS.access_token;for(var k in o.h||{})h[k]=o.h[k];
+return fetch(SB_URL+p,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined,cache:'no-store'}).then(function(r){if(r.status===401&&SS&&!o.re){o.re=1;return auth('refresh_token',{refresh_token:SS.refresh_token}).then(function(){return api(p,o)},function(e){setS(null);location.reload();throw e})}
+return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw (j&&(j.message||j.msg))||('HTTP '+r.status);return j})})}
+function enter(){return api('/rest/v1/rpc/is_site_admin',{m:'POST',b:{}}).then(function(ok){if(!ok){setS(null);throw 'Bu hisob admin emas'}return api('/rest/v1/site_content?id=eq.main&select=data')}).then(function(r){var d=r&&r[0]&&r[0].data;if(d&&Object.keys(d).length)C=meetMerge(d);$('lg').style.display='none';$('ad').style.display='block';draw()})}
+function login(){var u=$('un').value.trim().replace(/^@/,'').toLowerCase(),p=$('pw').value;if(!u||!p)return toast('Username va parolni kiriting');$('lb').disabled=true;$('lb').textContent='Tekshirilmoqda...';
+api('/rest/v1/rpc/login_email',{m:'POST',b:{u:u}}).then(function(e){if(!e)throw 'Bunday username yo‘q';return auth('password',{email:e,password:p})}).then(enter).catch(function(e){setS(null);toast(String(e))}).then(function(){$('lb').disabled=false;$('lb').textContent='Kirish'})}
+$('lb').onclick=login;$('pw').onkeydown=function(e){if(e.key==='Enter')login()};
+if(SS)setTimeout(function(){enter().catch(function(e){setS(null);toast(String(e))})});
+$('pw').onkeydown=function(e){if(e.key==='Enter')login()};
+function E(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function f(l,k,t){return'<label>'+l+'</label>'+(t==='area'?'<textarea data-k="'+k+'">'+E(C[k])+'</textarea>':'<input data-k="'+k+'"'+(t==='color'?' type="color"':'')+' value="'+E(C[k])+'">')}
+function list(key,title,labels,img,addTxt){var ks=Object.keys(labels||{}),h='<div class="card"><h2>'+title+'</h2>';
+C[key].forEach(function(it,i){h+='<div class="it"><div class="bar"><b>№ '+(i+1)+'</b><button class="btn o s" data-a="up" data-l="'+key+'" data-i="'+i+'">↑</button><button class="btn o s" data-a="dn" data-l="'+key+'" data-i="'+i+'">↓</button><button class="btn r s" data-a="rm" data-l="'+key+'" data-i="'+i+'">O‘chirish</button></div>';
+if(typeof it==='string')h+='<input data-l="'+key+'" data-i="'+i+'" value="'+E(it)+'">';
+else{var inp=function(k){return'<input data-l="'+key+'" data-i="'+i+'" data-f="'+k+'" value="'+E(it[k])+'">'};
+if(ks[0]==='e')h+='<div class="g2"><div><label>'+labels.e+'</label>'+inp('e')+'</div><div><label>'+labels.t+'</label>'+inp('t')+'</div></div><label>'+labels.p+'</label>'+inp('p');
+else ks.forEach(function(k){if(k!=='img')h+='<label>'+labels[k]+'</label>'+inp(k)});
+if(img)h+='<label>Rasm (ixtiyoriy, matn o‘rniga ko‘rinadi)</label><input type="file" accept="image/*" data-up="'+i+'"><div class="thumb" style="background-image:url('+E(it.img||'')+')"></div>'+(it.img?'<button class="btn o s" style="margin-top:8px" data-a="noimg" data-i="'+i+'">Rasmni olib tashlash</button>':'')}
+h+='</div>'});return h+'<button class="btn o" style="margin-top:14px" data-a="add" data-l="'+key+'">+ '+(addTxt||'Qo‘shish')+'</button></div>'}
+var S=[
+{g:'Ilova'},
+{id:'live',i:'📈',t:'Statistika',d:'MeeT ilovasining jonli ko‘rsatkichlari. Har 15 soniyada yangilanadi.',h:function(){return'<div class="row" style="margin:0 0 14px"><button class="btn s" id="rf">↻ Yangilash</button><span class="note" id="stu" style="margin:auto 0">Yuklanmoqda...</span></div><div id="stb"></div>'}},
+{g:'Sayt'},
+{id:'umumiy',i:'🎨',t:'Umumiy',d:'Saytning asosiy rangi.',h:function(){return'<div class="card"><h2>Asosiy rang</h2>'+f('Ko‘k rang (tugmalar, urg‘u)','blue','color')+'</div>'}},
+{id:'bosh',i:'🏠',t:'Bosh sahifa',d:'Saytning birinchi ekrani: sarlavha, matn va ikki tugma.',h:function(){return'<div class="card"><h2>Sarlavha</h2>'+f('Oddiy (oq) qism','hT1')+f('Rangli (ko‘k) qism','hT2')+f('Tavsif matni','hP','area')+'</div><div class="card"><h2>Tugmalar</h2>'+f('1-tugma yozuvi','b1')+f('2-tugma yozuvi','b2')+'</div>'+'<div class="card"><h2>“Kirish” bo‘limi</h2>'+f('Ilova manzili','appUrl')+'<div class="note">Odatda: app/index.html. Ilova boshqa joyda tursa, to‘liq havolasini yozing (https://...).</div></div>'}},
+{id:'feats',i:'⭐',t:'Imkoniyatlar',d:'“Nima uchun MeeT?” bo‘limi va uning kartalari.',h:function(){return'<div class="card"><h2>Bo‘lim sarlavhasi</h2>'+f('Sarlavha','fT')+f('Tagsarlavha','fS')+'</div>'+list('feats','Kartalar',{e:'Belgi (emoji)',t:'Sarlavha',p:'Tavsif'},0,'Karta qo‘shish')}},
+{id:'shots',i:'🖼️',t:'Ekranlar',d:'Ilova rasmlari. Rasm yuklasangiz, matn o‘rniga rasm chiqadi.',h:function(){return'<div class="card"><h2>Bo‘lim sarlavhasi</h2>'+f('Sarlavha','sT')+f('Tagsarlavha','sS')+'</div>'+list('shots','Ekranlar',{t:'Nomi',p:'Qisqa tavsif',img:1},1,'Ekran qo‘shish')}},
+{id:'stats',i:'🔢',t:'Raqamlar',d:'Saytdagi raqamlar qatori (masalan: “3 — Platforma”).',h:function(){return list('stats','Raqamlar',{n:'Raqam',l:'Yozuv'},0,'Raqam qo‘shish')}},
+{id:'inst',i:'⬇️',t:'O‘rnatish',d:'Yuklab olish bo‘limi: matnlar, fayl nomlari va manzil.',h:function(){return'<div class="card"><h2>Sarlavha va matnlar</h2>'+f('Sarlavha (oddiy qism)','iT1')+f('Sarlavha (ko‘k qism)','iT2')+f('Kompyuterda ko‘rinadigan matn','iD')+f('Telefonda ko‘rinadigan matn','iM')+'</div><div class="card"><h2>Yuklash fayllari</h2>'+f('Windows fayl nomi','exe')+f('Android fayl nomi','apk')+f('Fayllar manzili','dlBase')+'<div class="note">Masalan: https://nom.github.io/MeeT/ — bo‘sh qoldirsangiz, fayllar sayt bilan bir joyda turadi deb olinadi.</div></div>'+list('req','Kichik yorliqlar (Windows 10/11, Bepul...)',{},0,'Yorliq qo‘shish')}},
+{id:'foot',i:'📝',t:'Pastki qism',d:'Sahifaning eng pastidagi yozuv.',h:function(){return'<div class="card"><h2>Pastki yozuv</h2>'+f('Matn','foot')+'</div>'}},
+{g:'Tizim'},
+{id:'zax',i:'💾',t:'Zaxira',d:'Ma’lumotlarni saqlab qo‘yish yoki qaytarish.',h:function(){return'<div class="card"><h2>Zaxira nusxa</h2><div class="note">“Eksport” barcha matn va rasmlarni content.json fayliga yuklaydi. “Import” shu faylni qaytaradi.</div><div class="row"><button class="btn" id="ex">Eksport</button><button class="btn o" id="im">Import</button></div></div><div class="card"><h2>Asl holatga qaytarish</h2><div class="note">Barcha o‘zgarishlarni o‘chirib, boshlang‘ich matnlarni qaytaradi.</div><div class="row"><button class="btn r" id="rs">Asliga qaytarish</button></div></div>'}},
+{id:'sec',i:'🔒',t:'Xavfsizlik',d:'Admin hisobi.',h:function(){return'<div class="card"><h2>Hisob</h2><div class="note">Siz '+E((SS&&SS.user&&SS.user.email)||'')+' hisobi bilan kirdingiz. Parolni MeeT ilovasi ichida o‘zgartirasiz.</div><div class="row"><button class="btn r" id="lo">Chiqish</button></div></div>'}}];
+function sync(){document.querySelectorAll('[data-k]').forEach(function(e){C[e.dataset.k]=e.value});
+document.querySelectorAll('input[data-l]').forEach(function(e){var l=C[e.dataset.l],i=+e.dataset.i;if(e.dataset.f)l[i][e.dataset.f]=e.value;else l[i]=e.value})}
+function mark(){var b=$('sv');b.textContent=dirty?'Saqlash ●':'Saqlash'}
+function draw(){var s=S.filter(function(x){return x.id===cur})[0];
+$('nv').innerHTML=S.map(function(x){return x.g?'<div class="grp">'+x.g+'</div>':'<button class="nv'+(x.id===cur?' on':'')+'" data-n="'+x.id+'"><span>'+x.i+'</span>'+x.t+'</button>'}).join('');
+$('ht').textContent=s.i+' '+s.t;$('fm').innerHTML='<p class="desc">'+s.d+'</p>'+s.h();mark();$('sv').style.display=cur==='live'?'none':'';clearInterval(stT);if(cur==='live'){loadStats();stT=setInterval(loadStats,15000)}}
+function nf(n){return Number(n||0).toLocaleString('uz-UZ')}
+function loadStats(){if(document.hidden)return;api('/rest/v1/rpc/meet_stats',{m:'POST',b:{}}).then(function(d){if(cur!=='live')return;var k=[['Jami foydalanuvchilar',d.users],['Hozir online',d.online,1],['24 soatda faol',d.active24],['Bugun ro‘yxatdan o‘tgan',d.new_today],['7 kunda yangi',d.new_week],['Shaxsiy chatlar',d.chats],['Guruhlar',d.groups],['Kanallar',d.channels],['Jami xabarlar',d.messages],['Bugungi xabarlar',d.messages_today],['Qo‘ng‘iroqlar',d.calls],['Hozir jonli efir',d.live_now,1]];var mx=Math.max.apply(null,d.reg7.map(function(x){return x.n}).concat(1));$('stb').innerHTML='<div class="kp">'+k.map(function(x){return'<div'+(x[2]?' class="ok"':'')+'><b>'+nf(x[1])+'</b><small>'+x[0]+'</small></div>'}).join('')+'</div><div class="card" style="margin-top:18px"><h2>Oxirgi 7 kunda ro‘yxatdan o‘tganlar</h2><div class="ch">'+d.reg7.map(function(x){return'<div>'+x.n+'<i style="height:'+(x.n/mx*100)+'%"></i>'+x.d+'</div>'}).join('')+'</div><div class="note">“Online” — oxirgi 5 daqiqada ilovada faol bo‘lganlar.</div></div>';$('stu').textContent='Yangilandi: '+new Date().toLocaleTimeString('uz-UZ')}).catch(function(e){if($('stu'))$('stu').textContent='Ulanib bo‘lmadi ('+e+'). Internetni tekshiring.'})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&cur==='live')loadStats()});
+function go(id){sync();cur=id;draw();$('sb').classList.remove('on');$('ov').classList.remove('on');window.scrollTo(0,0)}
+function save(){sync();var b=$('sv');b.disabled=true;b.textContent='Saqlanmoqda...';api('/rest/v1/site_content?id=eq.main',{m:'PATCH',h:{Prefer:'return=minimal'},b:{data:C,updated_at:new Date().toISOString()}}).then(function(){try{localStorage.setItem('meet_content',JSON.stringify(C))}catch(e){}dirty=false;toast('Serverga saqlandi ✓')}).catch(function(e){toast('Saqlanmadi: '+e)}).then(function(){b.disabled=false;mark()})}
+$('sv').onclick=save;
+$('nv').onclick=function(e){var b=e.target.closest('[data-n]');if(b)go(b.dataset.n)};
+$('mn').onclick=function(){$('sb').classList.add('on');$('ov').classList.add('on')};$('ov').onclick=function(){$('sb').classList.remove('on');$('ov').classList.remove('on')};
+$('fm').addEventListener('input',function(){if(!dirty){dirty=true;mark()}});
+$('fi').onchange=function(){var fl=this.files[0];this.value='';if(!fl)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j||typeof j!=='object'||Array.isArray(j))throw 0;C=meetMerge(j);dirty=true;draw();toast('Import qilindi. “Saqlash” ni bosing')}catch(e){toast('Fayl noto‘g‘ri')}};r.readAsText(fl)};
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+$('fm').addEventListener('click',function(e){var t=e.target;
+if(t.id==='rf')return loadStats();
+if(t.id==='ex'){sync();var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,1)],{type:'application/json'}));a.download='content.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);return}
+if(t.id==='im')return $('fi').click();
+if(t.id==='rs'){if(confirm('Barcha o‘zgarishlar o‘chadi. Davom etasizmi?')){C=meetMerge(null);dirty=true;draw();toast('Asl matnlar qo‘yildi. Serverga yozish uchun “Saqlash”')}return}
+if(t.id==='lo'){setS(null);location.reload();return}
+var b=t.closest('[data-a]');if(!b)return;sync();var a=b.dataset.a,k=b.dataset.l,l=C[k],i=+b.dataset.i;
+if(a==='add')l.push(JSON.parse(JSON.stringify(BL[k])));
+if(a==='rm')l.splice(i,1);if(a==='up'&&i>0)l.splice(i-1,0,l.splice(i,1)[0]);if(a==='dn'&&i<l.length-1)l.splice(i+1,0,l.splice(i,1)[0]);if(a==='noimg')C.shots[i].img='';
+dirty=true;draw()});
+$('fm').addEventListener('change',function(e){var t=e.target;if(t.dataset.up===undefined||!t.files[0])return;sync();var i=+t.dataset.up,r=new FileReader();
+r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,700/im.height),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);C.shots[i].img=c.toDataURL('image/jpeg',.82);dirty=true;draw()};im.src=r.result};r.readAsDataURL(t.files[0])});
+</script></body></html>
